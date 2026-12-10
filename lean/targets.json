@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192313-6872-GuCrossCorrelationActivityBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a continuous-time Markov jump process on $N\\geq 3$ states with transition rates $W_{mn}$ from $n$ to $m$ and a nonequilibrium stationary distribution $p$. For $m\\ne n$, write $T_{mn}=W_{mn}p_n$ for the one-way flux. Let $\\gamma$ be the largest positive $T_{mn}$ divided by the smallest positive $T_{mn}$. Define the total dynamical activity and entropy production rate by\n$$\nA=\\sum_{m\\ne n}T_{mn},\\qquad\n\\sigma=\\sum_{T_{mn}>0}T_{mn}\\log\\!\\frac{T_{mn}}{T_{nm}}.\n$$\nFor real observables $a,b$ on the state space define\n$$\n\\alpha_{ab}=\\frac12\\sum_{m\\ne n}(a_n b_m-a_m b_n)T_{mn},\\qquad\nD_a=\\frac12\\sum_{m\\ne n}(a_m-a_n)^2T_{mn},\\qquad\nD_b=\\frac12\\sum_{m\\ne n}(b_m-b_n)^2T_{mn}.\n$$\nFor $D_aD_b>0$, put $\\chi_{ab}=\\alpha_{ab}/\\sqrt{D_aD_b}$. Does Eq. (8) hold for every such process and pair of observables on an arbitrary network topology?\n$$\n|\\chi_{ab}|\\leq\\frac{\\gamma}{\\tan(\\pi/N)}\\sqrt{\\frac{\\sigma}{2A}}.\n$$",
+          "title": "Jie Gu’s dynamical activity bound conjecture for cross-correlation asymmetry (Eq. 8)",
+          "value": "Eq. (8) would turn observable cross-correlation asymmetry, total dynamical activity and the stationary flux ratio into a lower bound on entropy production across network topologies."
+        },
+        "zh": {
+          "statement": "设一个连续时间马尔可夫跳跃过程有 $N\\geq 3$ 个状态，从 $n$ 到 $m$ 的跃迁速率为 $W_{mn}$，非平衡稳态分布为 $p$。当 $m\\ne n$ 时，记单向通量为 $T_{mn}=W_{mn}p_n$。令 $\\gamma$ 为最大正通量与最小正通量之比。总动力学活度与熵产生率定义为\n$$\nA=\\sum_{m\\ne n}T_{mn},\\qquad\n\\sigma=\\sum_{T_{mn}>0}T_{mn}\\log\\!\\frac{T_{mn}}{T_{nm}}.\n$$\n对状态空间上的实值观测量 $a,b$，定义\n$$\n\\alpha_{ab}=\\frac12\\sum_{m\\ne n}(a_n b_m-a_m b_n)T_{mn},\\qquad\nD_a=\\frac12\\sum_{m\\ne n}(a_m-a_n)^2T_{mn},\\qquad\nD_b=\\frac12\\sum_{m\\ne n}(b_m-b_n)^2T_{mn}.\n$$\n当 $D_aD_b>0$ 时，归一化互相关不对称性为 $\\chi_{ab}=\\alpha_{ab}/\\sqrt{D_aD_b}$。对于任意网络拓扑上的上述过程及观测量，式 (8) 是否总成立？\n$$\n|\\chi_{ab}|\\leq\\frac{\\gamma}{\\tan(\\pi/N)}\\sqrt{\\frac{\\sigma}{2A}}.\n$$",
+          "title": "Jie Gu 关于互相关不对称性的动力学活度界猜想（式 8）",
+          "value": "若式 (8) 成立，就能根据可测的互相关不对称性、总动力学活度和稳态通量比，为任意网络拓扑上的熵产生率给出下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jie Gu"
+        ],
+        "locator": "arXiv:2312.00354v2, p. 2, right column, “Main result,” Eq. (8) and the sentence “We conjecture that Eq. (8) is valid for arbitrary networks”. The model and quantities are on pp. 1–2, “Setup,” Eqs. (1)–(7). The “Discussion” on p. 5 restates the general-topology problem.",
+        "path": "README.md",
+        "prior_credit": "Jie Gu proved Eq. (8) for unicyclic networks and Eq. (9) for general networks. TrureTuring’s D5.S3.StatisticalMechanics.CrossCorrelationActivityBoundRefutation.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 refutes the general-topology conjecture using a connected sixteen-state stationary network with nonzero current.",
+        "revision": "c8eec1f80cdd5a956991a6fa27546dbe25c8d290",
+        "sha256": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f"
+      },
+      "state": "preparing",
+      "target_digest": "b3ff401ed8475fcd9f5bc9e39a8b213b3ffb292fb5334488569d9d6b32fc0c8e"
+    }
+  }
 }

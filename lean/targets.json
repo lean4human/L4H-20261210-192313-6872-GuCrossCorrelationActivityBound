@@ -24,6 +24,30 @@
           "value": "若式 (8) 成立，就能根据可测的互相关不对称性、总动力学活度和稳态通量比，为任意网络拓扑上的熵产生率给出下界。"
         }
       },
+      "review": {
+        "boundary_cases": "A positive flux has a positive reverse flux by stationarity and bidirectional support. Zero fluxes contribute zero to entropy and are excluded from the scale ratio. Positive diffusion product selects defined normalization.",
+        "correspondence": {
+          "conclusion": "The conclusion has absolute normalized asymmetry on the left and gamma divided by tan(pi/N) times the square root of sigma divided by twice A on the right, with the weak inequality of Eq. (8).",
+          "correspondence": "The finite type Fin N represents the states and the functions are real-valued. The auxiliary diagonal of w cancels in stationarity, and the diagonal of flux evaluates to zero in each physical sum.",
+          "definitions": "The frozen manuscript spells out the positive one-way flux ratio, activity, entropy production, cross-correlation slope and the two diffusion slopes of Eqs. (2)–(7). The Lean definitions use the same finite summands.",
+          "hypotheses": "The fixed target takes a finite network with time-independent nonnegative off-diagonal rates, symmetric rate support, a normalized nonnegative stationary probability, a nonzero current, at least one positive flux and a positive diffusion product.",
+          "reviewer": "site-review--KP-jPb4zZvYoBR7XVkoE9RVYtfJD73UrQHyURHbMu8",
+          "scope": "The proposition preserves the universal question for arbitrary finite topology. The single-cycle theorem and the distinct bound involving the number of nonzero local activities have their own proofs in Gu’s paper.",
+          "source_statement": "Gu’s arXiv:2312.00354v2, p. 2, right column, asks whether Eq. (8) is valid for arbitrary networks immediately after giving Eq. (9). The Discussion on p. 5 restates the same extension."
+        },
+        "dependencies": "The proposition imports Mathlib for finite sums, real functions and order extrema. The separate solution cites the pinned Trureturing result and handles detailed balance to relate its claim to the frozen target.",
+        "domains": "N is a natural number at least three. Rates and observables are real arrays on Fin N, and p is a real probability vector. Gu’s generator diagonal is recovered from the off-diagonal exit rates.",
+        "evidence": {
+          "audit_sha256": "27cfc8590d16fcd703a321ae976f37a34e0d697dbe7fc234ae87d1b4e588e512",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bda698cbddf20d164a8b762ffabc3ee4ff8f3c63239c098b76a56282c9f80bf1"
+        },
+        "nonvacuity": "The registered connected sixteen-state network has bidirectional support, uniform stationary probability, a nonzero current and two positive diffusion coefficients. It satisfies all antecedents and violates Eq. (8).",
+        "preparer": "site-publication-c8eec1f80cdd5a956991a6fa27546dbe25c8d290",
+        "reviewer": "site-review--KP-jPb4zZvYoBR7XVkoE9RVYtfJD73UrQHyURHbMu8",
+        "source_sha256": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f",
+        "target_digest": "b3ff401ed8475fcd9f5bc9e39a8b213b3ffb292fb5334488569d9d6b32fc0c8e"
+      },
       "source": {
         "authors": [
           "Jie Gu"
@@ -34,7 +58,7 @@
         "revision": "c8eec1f80cdd5a956991a6fa27546dbe25c8d290",
         "sha256": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3ff401ed8475fcd9f5bc9e39a8b213b3ffb292fb5334488569d9d6b32fc0c8e"
     }
   }

@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a continuous-time Markov jump process on $N\\geq 3$ states with transition rates $W_{mn}$ from $n$ to $m$ and a nonequilibrium stationary distribution $p$.",
+      "id": "state-space-and-observables",
+      "lean_fragment": "∀ (N : ℕ), 3 ≤ N → ∀ (w : Fin N → Fin N → ℝ) (p a b : Fin N → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The off-diagonal rates are time independent and nonnegative, with $W_{mn}>0$ if and only if $W_{nm}>0$. The vector $p$ is a probability distribution with stationary flow balance $\\sum_{n\\ne m}W_{mn}p_n=p_m\\sum_{n\\ne m}W_{nm}$ for each state $m$.",
+      "id": "rates-and-stationarity",
+      "lean_fragment": "def GuActivityBound.IsStationaryNetwork {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : Prop :=\n  (∀ m n, 0 ≤ w m n) ∧\n  (∀ m n, w m n ≠ 0 ↔ w n m ≠ 0) ∧\n  (∀ m, 0 ≤ p m) ∧ (∑ m, p m) = 1 ∧\n  (∀ m, ∑ n, w m n * p n = (∑ k, w k m) * p m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ne n$, write $T_{mn}=W_{mn}p_n$ for the one-way flux.",
+      "id": "one-way-flux",
+      "lean_fragment": "if m = n then 0 else w m n * p n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At least one pair has $T_{mn}\\ne T_{nm}$, so the steady state is out of equilibrium.",
+      "id": "nonequilibrium",
+      "lean_fragment": "(∃ m n, GuActivityBound.flux w p m n ≠ GuActivityBound.flux w p n m) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is at least one positive one-way flux, and the observables satisfy $D_aD_b>0$.",
+      "id": "existence-of-positive-flux",
+      "lean_fragment": "    (∃ m n, 0 < GuActivityBound.flux w p m n) →\n    0 < GuActivityBound.diffusion w p a * GuActivityBound.diffusion w p b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\gamma$ be the largest positive $T_{mn}$ divided by the smallest positive $T_{mn}$.",
+      "id": "positive-flux-and-scale-ratio",
+      "lean_fragment": "noncomputable def GuActivityBound.scaleRatio {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : ℝ :=\n  let positiveFluxes := {x : ℝ | ∃ m n, x = GuActivityBound.flux w p m n ∧ 0 < x}\n  sSup positiveFluxes / sInf positiveFluxes",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A=\\sum_{m\\ne n}T_{mn},\\qquad",
+      "id": "total-activity",
+      "lean_fragment": "noncomputable def GuActivityBound.activity {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : ℝ :=\n  ∑ m, ∑ n, GuActivityBound.flux w p m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma=\\sum_{T_{mn}>0}T_{mn}\\log\\!\\frac{T_{mn}}{T_{nm}}.",
+      "id": "entropy-production",
+      "lean_fragment": "noncomputable def GuActivityBound.entropyRate {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : ℝ :=\n  ∑ m, ∑ n, if 0 < GuActivityBound.flux w p m n then\n    GuActivityBound.flux w p m n *\n      Real.log (GuActivityBound.flux w p m n / GuActivityBound.flux w p n m)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha_{ab}=\\frac12\\sum_{m\\ne n}(a_n b_m-a_m b_n)T_{mn},\\qquad\nD_a=\\frac12\\sum_{m\\ne n}(a_m-a_n)^2T_{mn},\\qquad\nD_b=\\frac12\\sum_{m\\ne n}(b_m-b_n)^2T_{mn}.",
+      "id": "asymmetry-and-diffusions",
+      "lean_fragment": "noncomputable def GuActivityBound.asym {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p a b : Fin N → ℝ) : ℝ :=\n  (1 / 2) * ∑ m, ∑ n, (a n * b m - a m * b n) * GuActivityBound.flux w p m n\n\nnoncomputable def GuActivityBound.diffusion {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p a : Fin N → ℝ) : ℝ :=\n  (1 / 2) * ∑ m, ∑ n, (a m - a n)^2 * GuActivityBound.flux w p m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $D_aD_b>0$, put $\\chi_{ab}=\\alpha_{ab}/\\sqrt{D_aD_b}$.",
+      "id": "diffusion-normalization",
+      "lean_fragment": "    0 < GuActivityBound.diffusion w p a * GuActivityBound.diffusion w p b →\n    |GuActivityBound.asym w p a b| /\n        Real.sqrt (GuActivityBound.diffusion w p a * GuActivityBound.diffusion w p b) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $D_aD_b>0$, put $\\chi_{ab}=\\alpha_{ab}/\\sqrt{D_aD_b}$. Does Eq. (8) hold for every such process and pair of observables on an arbitrary network topology?\n$$\n|\\chi_{ab}|\\leq\\frac{\\gamma}{\\tan(\\pi/N)}\\sqrt{\\frac{\\sigma}{2A}}.\n$$",
+      "id": "arbitrary-topology-bound",
+      "lean_fragment": "    |GuActivityBound.asym w p a b| /\n        Real.sqrt (GuActivityBound.diffusion w p a * GuActivityBound.diffusion w p b) ≤\n      GuActivityBound.scaleRatio w p / Real.tan (Real.pi / N) *\n        Real.sqrt (GuActivityBound.entropyRate w p / (2 * GuActivityBound.activity w p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8eec1f80cdd5a956991a6fa27546dbe25c8d290",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes that universal inequality on finite stationary networks with bidirectional support, a nonzero stationary current and a defined diffusion normalization. Its negation is the direction of the separately registered counterexample.",
+      "credit": "Jie Gu posed the arbitrary-topology question and proved the unicyclic Eq. (8) and the general Eq. (9) in the cited paper. The fixed Trureturing result supplies the later sixteen-state refutation.",
+      "motivation": "Gu asks whether measurable normalized cross-correlation asymmetry, stationary flux scale separation and dynamical activity constrain entropy production on arbitrary finite jump networks by Eq. (8).",
+      "statement": "Consider a continuous-time Markov jump process on $N\\geq 3$ states with transition rates $W_{mn}$ from $n$ to $m$ and a nonequilibrium stationary distribution $p$. For $m\\ne n$, write $T_{mn}=W_{mn}p_n$ for the one-way flux. Let $\\gamma$ be the largest positive $T_{mn}$ divided by the smallest positive $T_{mn}$. Define the total dynamical activity and entropy production rate by\n$$\nA=\\sum_{m\\ne n}T_{mn},\\qquad\n\\sigma=\\sum_{T_{mn}>0}T_{mn}\\log\\!\\frac{T_{mn}}{T_{nm}}.\n$$\nFor real observables $a,b$ on the state space define\n$$\n\\alpha_{ab}=\\frac12\\sum_{m\\ne n}(a_n b_m-a_m b_n)T_{mn},\\qquad\nD_a=\\frac12\\sum_{m\\ne n}(a_m-a_n)^2T_{mn},\\qquad\nD_b=\\frac12\\sum_{m\\ne n}(b_m-b_n)^2T_{mn}.\n$$\nFor $D_aD_b>0$, put $\\chi_{ab}=\\alpha_{ab}/\\sqrt{D_aD_b}$. Does Eq. (8) hold for every such process and pair of observables on an arbitrary network topology?\n$$\n|\\chi_{ab}|\\leq\\frac{\\gamma}{\\tan(\\pi/N)}\\sqrt{\\frac{\\sigma}{2A}}.\n$$",
+      "title": "Jie Gu’s dynamical activity bound conjecture for cross-correlation asymmetry (Eq. 8)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化该全称不等式，保留双向支撑、非零稳态电流和有定义的扩散归一化。后续登记的反例对应这一命题的否定。",
+      "credit": "原始猜想由 Jie Gu 提出。其论文证明了单圈网络的式（8）和一般网络的式（9）。Trureturing 的固定声明给出了后续十六状态否证。",
+      "motivation": "Jie Gu 询问式（8）能否在任意有限跳跃网络上，利用归一化互相关不对称性、正稳态通量的尺度比和动力学活度约束熵产生率。",
+      "statement": "设一个连续时间马尔可夫跳跃过程有 $N\\geq 3$ 个状态，从 $n$ 到 $m$ 的跃迁速率为 $W_{mn}$，非平衡稳态分布为 $p$。当 $m\\ne n$ 时，记单向通量为 $T_{mn}=W_{mn}p_n$。令 $\\gamma$ 为最大正通量与最小正通量之比。总动力学活度与熵产生率定义为\n$$\nA=\\sum_{m\\ne n}T_{mn},\\qquad\n\\sigma=\\sum_{T_{mn}>0}T_{mn}\\log\\!\\frac{T_{mn}}{T_{nm}}.\n$$\n对状态空间上的实值观测量 $a,b$，定义\n$$\n\\alpha_{ab}=\\frac12\\sum_{m\\ne n}(a_n b_m-a_m b_n)T_{mn},\\qquad\nD_a=\\frac12\\sum_{m\\ne n}(a_m-a_n)^2T_{mn},\\qquad\nD_b=\\frac12\\sum_{m\\ne n}(b_m-b_n)^2T_{mn}.\n$$\n当 $D_aD_b>0$ 时，归一化互相关不对称性为 $\\chi_{ab}=\\alpha_{ab}/\\sqrt{D_aD_b}$。对于任意网络拓扑上的上述过程及观测量，式 (8) 是否总成立？\n$$\n|\\chi_{ab}|\\leq\\frac{\\gamma}{\\tan(\\pi/N)}\\sqrt{\\frac{\\sigma}{2A}}.\n$$",
+      "title": "Jie Gu 关于互相关不对称性的动力学活度界猜想（式 8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192313-6872-GuCrossCorrelationActivityBound",
+  "review_scope": {
+    "boundary_cases": "A positive flux has a positive reverse flux by stationarity and bidirectional support. Zero fluxes contribute zero to entropy and are excluded from the scale ratio. Positive diffusion product selects defined normalization.",
+    "correspondence": {
+      "conclusion": "The conclusion has absolute normalized asymmetry on the left and gamma divided by tan(pi/N) times the square root of sigma divided by twice A on the right, with the weak inequality of Eq. (8).",
+      "correspondence": "The finite type Fin N represents the states and the functions are real-valued. The auxiliary diagonal of w cancels in stationarity, and the diagonal of flux evaluates to zero in each physical sum.",
+      "definitions": "The frozen manuscript spells out the positive one-way flux ratio, activity, entropy production, cross-correlation slope and the two diffusion slopes of Eqs. (2)–(7). The Lean definitions use the same finite summands.",
+      "hypotheses": "The fixed target takes a finite network with time-independent nonnegative off-diagonal rates, symmetric rate support, a normalized nonnegative stationary probability, a nonzero current, at least one positive flux and a positive diffusion product.",
+      "reviewer": "site-review--KP-jPb4zZvYoBR7XVkoE9RVYtfJD73UrQHyURHbMu8",
+      "scope": "The proposition preserves the universal question for arbitrary finite topology. The single-cycle theorem and the distinct bound involving the number of nonzero local activities have their own proofs in Gu’s paper.",
+      "source_statement": "Gu’s arXiv:2312.00354v2, p. 2, right column, asks whether Eq. (8) is valid for arbitrary networks immediately after giving Eq. (9). The Discussion on p. 5 restates the same extension."
+    },
+    "dependencies": "The proposition imports Mathlib for finite sums, real functions and order extrema. The separate solution cites the pinned Trureturing result and handles detailed balance to relate its claim to the frozen target.",
+    "domains": "N is a natural number at least three. Rates and observables are real arrays on Fin N, and p is a real probability vector. Gu’s generator diagonal is recovered from the off-diagonal exit rates.",
+    "nonvacuity": "The registered connected sixteen-state network has bidirectional support, uniform stationary probability, a nonzero current and two positive diffusion coefficients. It satisfies all antecedents and violates Eq. (8).",
+    "preparer": "site-publication-c8eec1f80cdd5a956991a6fa27546dbe25c8d290",
+    "reviewer": "site-review--KP-jPb4zZvYoBR7XVkoE9RVYtfJD73UrQHyURHbMu8",
+    "source_sha256": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f",
+    "target_digest": "b3ff401ed8475fcd9f5bc9e39a8b213b3ffb292fb5334488569d9d6b32fc0c8e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jie Gu"
+    ],
+    "locator": "arXiv:2312.00354v2, p. 2, right column, “Main result,” Eq. (8) and the sentence “We conjecture that Eq. (8) is valid for arbitrary networks”. The model and quantities are on pp. 1–2, “Setup,” Eqs. (1)–(7). The “Discussion” on p. 5 restates the general-topology problem.",
+    "path": "README.md",
+    "prior_credit": "Jie Gu proved Eq. (8) for unicyclic networks and Eq. (9) for general networks. TrureTuring’s D5.S3.StatisticalMechanics.CrossCorrelationActivityBoundRefutation.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4 refutes the general-topology conjecture using a connected sixteen-state stationary network with nonzero current.",
+    "revision": "c8eec1f80cdd5a956991a6fa27546dbe25c8d290",
+    "sha256": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f"
+  },
+  "source_digest": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f",
+  "sources": {
+    "README.md": {
+      "sha256": "984ec5d5d72775027bd07dc8211b9a0b7922ba9f4840b71d7b3e34255a92882f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The stationary one-way flux from n to m, with the diagonal omitted. -/\nnoncomputable def GuActivityBound.flux {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) (m n : Fin N) : ℝ :=\n  if m = n then 0 else w m n * p n\n\nnoncomputable def GuActivityBound.activity {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : ℝ :=\n  ∑ m, ∑ n, GuActivityBound.flux w p m n\n\nnoncomputable def GuActivityBound.entropyRate {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : ℝ :=\n  ∑ m, ∑ n, if 0 < GuActivityBound.flux w p m n then\n    GuActivityBound.flux w p m n *\n      Real.log (GuActivityBound.flux w p m n / GuActivityBound.flux w p n m)\n    else 0\n\n/-- The largest positive one-way flux divided by the smallest positive one. -/\nnoncomputable def GuActivityBound.scaleRatio {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : ℝ :=\n  let positiveFluxes := {x : ℝ | ∃ m n, x = GuActivityBound.flux w p m n ∧ 0 < x}\n  sSup positiveFluxes / sInf positiveFluxes\n\nnoncomputable def GuActivityBound.asym {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p a b : Fin N → ℝ) : ℝ :=\n  (1 / 2) * ∑ m, ∑ n, (a n * b m - a m * b n) * GuActivityBound.flux w p m n\n\nnoncomputable def GuActivityBound.diffusion {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p a : Fin N → ℝ) : ℝ :=\n  (1 / 2) * ∑ m, ∑ n, (a m - a n)^2 * GuActivityBound.flux w p m n\n\n/-- The diagonal of w cancels from the stationarity equation. -/\ndef GuActivityBound.IsStationaryNetwork {N : ℕ} (w : Fin N → Fin N → ℝ)\n    (p : Fin N → ℝ) : Prop :=\n  (∀ m n, 0 ≤ w m n) ∧\n  (∀ m n, w m n ≠ 0 ↔ w n m ≠ 0) ∧\n  (∀ m, 0 ≤ p m) ∧ (∑ m, p m) = 1 ∧\n  (∀ m, ∑ n, w m n * p n = (∑ k, w k m) * p m)\n\n/-- Gu's Eq. (8) for arbitrary finite network topologies in a nonequilibrium steady state. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 3 ≤ N → ∀ (w : Fin N → Fin N → ℝ) (p a b : Fin N → ℝ),\n    GuActivityBound.IsStationaryNetwork w p →\n    (∃ m n, GuActivityBound.flux w p m n ≠ GuActivityBound.flux w p n m) →\n    (∃ m n, 0 < GuActivityBound.flux w p m n) →\n    0 < GuActivityBound.diffusion w p a * GuActivityBound.diffusion w p b →\n    |GuActivityBound.asym w p a b| /\n        Real.sqrt (GuActivityBound.diffusion w p a * GuActivityBound.diffusion w p b) ≤\n      GuActivityBound.scaleRatio w p / Real.tan (Real.pi / N) *\n        Real.sqrt (GuActivityBound.entropyRate w p / (2 * GuActivityBound.activity w p))\n",
+    "state": "preparing",
+    "target_digest": "b3ff401ed8475fcd9f5bc9e39a8b213b3ffb292fb5334488569d9d6b32fc0c8e"
+  },
+  "target_id": "proposition"
+}
